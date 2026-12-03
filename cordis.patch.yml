@@ -1,0 +1,5 @@
+# Stable legacy component ID preserves existing profile configuration.
+- insert:
+    - id: local-os-notes
+      name: '@local/notefold'
+      config: {}
