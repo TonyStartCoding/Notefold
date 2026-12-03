@@ -1,0 +1,311 @@
+/* Notes UI foundations: one vocabulary for every surface and control.
+   Scope is intentionally the test plugin; authored note colors stay intact. */
+.notefold-app {
+  --notefold-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --notefold-text-xs:12px;--notefold-text-sm:13px;--notefold-text-ui:14px;--notefold-text-body:16px;--notefold-text-title:26px;
+  --notefold-space-1:4px;--notefold-space-2:8px;--notefold-space-3:12px;--notefold-space-4:16px;--notefold-space-6:24px;
+  --notefold-radius-control:6px;--notefold-radius-row:8px;--notefold-radius-popup:10px;--notefold-radius-dialog:12px;
+  --notefold-control-height:32px;--notefold-menu-height:34px;--notefold-icon-size:18px;
+  --notefold-action:#e5b400;--notefold-on-action:#241f00;--notefold-danger:#b72e3b;
+  --paper:var(--dsw-alias-bg-base,#fff);--ink:var(--dsw-alias-label-primary,#202124);--muted:var(--dsw-alias-label-secondary,#66696d);
+  --neutral:var(--dsw-alias-bg-layer-2,#f1f2f3);--line:var(--dsw-alias-border-l1,#e4e5e7);
+  --tint:var(--notefold-action);--mark:var(--notefold-action);--wash:color-mix(in srgb,var(--notefold-action) 13%,var(--paper));
+  --side:color-mix(in srgb,var(--neutral) 55%,var(--paper));--list-surface:var(--paper);--editor-surface:var(--paper);--popover-surface:var(--notefold-overlay-surface,var(--dsw-alias-bg-overlay,var(--paper)));
+  --notefold-hover:color-mix(in srgb,var(--ink) 6%,var(--paper));--notefold-pressed:color-mix(in srgb,var(--ink) 10%,var(--paper));
+  --notefold-shadow-popup:0 8px 28px rgb(0 0 0 / .14),0 2px 6px rgb(0 0 0 / .05);
+  --notefold-shadow-dialog:0 20px 70px rgb(0 0 0 / .2);--notefold-duration:120ms;
+  font-family:var(--notefold-font);font-size:var(--notefold-text-ui);line-height:1.5;
+}
+.notefold-app[data-theme-preset=blueprint]{--notefold-on-action:#fff;--notefold-action:#285fb4}
+.notefold-app[data-theme-preset=clay]{--notefold-on-action:#fff;--notefold-action:#a94c38}
+.notefold-app[data-theme-preset=fern]{--notefold-on-action:#fff;--notefold-action:#2b7154}
+.notefold-app[data-theme-preset=iris]{--notefold-on-action:#fff;--notefold-action:#7053ac}
+body[data-ds-dark-theme] .notefold-app{--notefold-action:#ffd60a;--notefold-on-action:#191b1d;--notefold-danger:#ff929d;--notefold-shadow-popup:0 8px 28px rgb(0 0 0 / .4);--notefold-shadow-dialog:0 20px 70px rgb(0 0 0 / .5)}
+ body[data-ds-dark-theme] .notefold-app[data-theme-preset=blueprint]{--notefold-action:#94baf8}body[data-ds-dark-theme] .notefold-app[data-theme-preset=clay]{--notefold-action:#efa38e}body[data-ds-dark-theme] .notefold-app[data-theme-preset=fern]{--notefold-action:#83c8a6}body[data-ds-dark-theme] .notefold-app[data-theme-preset=iris]{--notefold-action:#bda5ee}
+.notefold-app :is(button,input,select,textarea){font-family:var(--notefold-font)}
+.notefold-app button{transition:background-color var(--notefold-duration),color var(--notefold-duration),border-color var(--notefold-duration);-webkit-tap-highlight-color:transparent}
+.notefold-app svg{stroke-width:1.75;vertical-align:middle;flex-shrink:0}
+.notefold-app :is(button,input,select,[tabindex]):focus-visible{outline:2px solid var(--notefold-action);outline-offset:-2px}
+.notefold-app button:disabled{opacity:.42;cursor:default}
+.notefold-app :is(.notefold-icon,.notefold-compose,.notefold-foot button){min-height:var(--notefold-control-height);border-radius:var(--notefold-radius-control);font-size:var(--notefold-text-sm);font-weight:500}
+.notefold-app .notefold-icon{width:32px;color:var(--muted)}
+.notefold-app :is(.notefold-icon,.notefold-foot button):enabled:hover{background:var(--notefold-hover);color:var(--ink)}
+.notefold-app :is(.notefold-icon,.notefold-compose,.notefold-foot button):enabled:active{background:var(--notefold-pressed)}
+.notefold-app .notefold-compose{color:var(--notefold-action);gap:6px}
+.notefold-app .notefold-compose:hover{background:var(--wash)}
+.notefold-app .notefold-heading{min-height:52px;padding:8px 12px}
+.notefold-app .notefold-brand>strong{font-size:15px;font-weight:600;letter-spacing:0}
+.notefold-app .notefold-list-title{font-size:16px;font-weight:600;letter-spacing:0}
+.notefold-app :is(.notefold-group h3,.notefold-folders h3){font-size:var(--notefold-text-xs);font-weight:500;letter-spacing:0;color:var(--muted)}
+.notefold-app .notefold-folders-body{padding:12px 8px 20px}
+.notefold-app .notefold-folder{min-height:34px;border-radius:var(--notefold-radius-control);font-size:var(--notefold-text-sm);font-weight:400}
+.notefold-app .notefold-folder svg{color:var(--muted)}
+.notefold-app .notefold-folder[aria-current]{font-weight:600}
+.notefold-app[data-active-pane=folders] .notefold-folder[aria-current]{background:var(--wash);color:var(--ink)}
+.notefold-app[data-active-pane=folders] .notefold-folder[aria-current] svg{color:var(--notefold-action)}
+.notefold-app .notefold-branch:has(.notefold-folder[aria-current]){border-radius:var(--notefold-radius-control)}
+.notefold-app .notefold-branch .notefold-folder[aria-current]{background:transparent}
+/* One trailing slot: count at rest, actions on hover/focus/open menu. */
+.notefold-app .notefold-branch{position:relative;--notefold-folder-trailing:34px;border-radius:var(--notefold-radius-control)}
+.notefold-app .notefold-branch .notefold-folder:hover{background:transparent}
+.notefold-app .notefold-branch:hover:not(:has(.notefold-folder[aria-current])){background:var(--notefold-hover)}
+.notefold-app .notefold-branch .notefold-branch-count{flex:0 0 var(--notefold-folder-trailing);width:var(--notefold-folder-trailing);min-width:var(--notefold-folder-trailing)}
+.notefold-app .notefold-branch .notefold-dots{position:absolute;inset-inline-end:0;top:0;bottom:0;width:var(--notefold-folder-trailing);min-width:var(--notefold-folder-trailing);height:100%;border-radius:var(--notefold-radius-control);opacity:0;pointer-events:none}
+.notefold-app .notefold-branch:is(:hover,:focus-within):has(.notefold-dots) .notefold-branch-count,.notefold-app .notefold-branch:has(.notefold-dots[aria-expanded=true]) .notefold-branch-count{visibility:hidden}
+.notefold-app .notefold-branch:is(:hover,:focus-within) .notefold-dots,.notefold-app .notefold-branch .notefold-dots[aria-expanded=true]{opacity:1;pointer-events:auto}
+@media(any-pointer:coarse),(hover:none){.notefold-app .notefold-branch{--notefold-folder-trailing:44px}.notefold-app .notefold-branch:has(.notefold-dots) .notefold-branch-count{visibility:hidden}.notefold-app .notefold-branch .notefold-dots{opacity:1;pointer-events:auto}}
+.notefold-app .notefold-tags{padding-top:16px;margin-top:20px}
+.notefold-app .notefold-tags b{font-size:15px;font-weight:500;color:var(--notefold-action)}
+.notefold-app .notefold-search{height:32px;border-radius:var(--notefold-radius-control);background:var(--side);padding-inline:8px;margin-inline:12px}
+.notefold-app .notefold-search input{font-size:var(--notefold-text-sm)}
+.notefold-app .notefold-search:focus-within{outline:2px solid var(--notefold-action);outline-offset:-1px}
+.notefold-app .notefold-list-body{padding:12px 8px}
+.notefold-app .notefold-row{border-radius:var(--notefold-radius-row);padding:10px 12px;gap:3px;min-height:62px}
+.notefold-app .notefold-note-line+.notefold-note-line{border-top:0;margin-top:2px}
+.notefold-app .notefold-row-title strong{font-size:14px;font-weight:600;letter-spacing:0}
+.notefold-app :is(.notefold-row-title time,.notefold-row-path){font-size:var(--notefold-text-xs)}
+.notefold-app .notefold-preview{font-size:var(--notefold-text-sm);line-height:1.45}
+.notefold-app .notefold-row:hover{background:var(--notefold-hover)}
+.notefold-app .notefold-row[aria-current=true]{background:var(--neutral)}
+.notefold-app[data-window-focused=true] .notefold-list:focus-within .notefold-row[aria-current=true]{background:var(--wash)}
+.notefold-app .notefold-foot{padding:8px 12px;gap:8px}
+.notefold-app .notefold-theme-control{position:static;display:inline-flex;background:transparent;border:0;border-radius:var(--notefold-radius-control)}
+.notefold-app .notefold-theme-control>button{display:flex;align-items:center;gap:6px;padding:4px 6px;min-width:0;font-size:var(--notefold-text-xs);color:var(--muted)}
+.notefold-app .notefold-theme-swatch{position:static;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--notefold-action);flex:none}
+.notefold-app [data-swatch=classic]{background:#e5b400}.notefold-app [data-swatch=blueprint]{background:#285fb4}.notefold-app [data-swatch=clay]{background:#a94c38}.notefold-app [data-swatch=fern]{background:#2b7154}.notefold-app [data-swatch=iris]{background:#7053ac}
+/* Shared popup surface, rows, hover/selected/focus states. */
+.notefold-app :is(.notefold-pop,.notefold-theme-menu),.notefold-app .notefold-editor :is(.notefold-quick-block-menu,.notefold-quick-paint-panel,.notefold-edit-menu,.notefold-tag-suggestions){
+ background:var(--popover-surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--notefold-radius-popup);box-shadow:var(--notefold-shadow-popup);padding:6px;font-family:var(--notefold-font);font-size:var(--notefold-text-sm);line-height:1.5;
+}
+.notefold-app .notefold-theme-menu{position:absolute;z-index:25;display:flex;flex-direction:column;width:208px;overflow:auto;overscroll-behavior:contain}
+.notefold-app :is(.notefold-pop,.notefold-theme-menu) button,.notefold-app .notefold-editor :is(.notefold-quick-block-option,.notefold-edit-menu button,.notefold-tag-suggestions button){
+ display:flex;align-items:center;gap:8px;min-height:var(--notefold-menu-height);width:100%;padding:6px 10px;border:0;border-radius:var(--notefold-radius-control);font-size:var(--notefold-text-sm);font-weight:400;line-height:20px;color:var(--ink);background:transparent;text-align:start;
+}
+.notefold-app :is(.notefold-pop,.notefold-theme-menu) button>span:not(.notefold-theme-swatch),.notefold-app .notefold-editor .notefold-quick-block-option>span{flex:1;min-width:0}
+.notefold-app :is(.notefold-pop,.notefold-theme-menu) button>svg,.notefold-app .notefold-editor .notefold-quick-block-option>svg{color:var(--muted)}
+.notefold-app :is(.notefold-pop,.notefold-theme-menu) button:enabled:hover,.notefold-app .notefold-editor :is(.notefold-quick-block-option,.notefold-edit-menu button,.notefold-tag-suggestions button):enabled:hover{background:var(--notefold-hover)}
+.notefold-app :is(.notefold-pop,.notefold-theme-menu) button[aria-checked=true],.notefold-app .notefold-theme-menu button[aria-selected=true],.notefold-app .notefold-editor :is(.notefold-quick-block-option,.notefold-tag-suggestions button)[aria-selected=true]{background:var(--wash);color:var(--ink)}
+.notefold-app :is(.notefold-pop,.notefold-theme-menu) button:focus-visible,.notefold-app .notefold-editor :is(.notefold-quick-block-option,.notefold-edit-menu button,.notefold-tag-suggestions button):focus-visible{outline:2px solid var(--notefold-action);outline-offset:-2px;background:var(--wash)}
+.notefold-app .notefold-option-check{margin-inline-start:auto;visibility:hidden;color:var(--notefold-action)!important}
+.notefold-app [aria-selected=true]>.notefold-option-check{visibility:visible}
+.notefold-app :is(.notefold-popup-label,.notefold-menu-caption){font-size:var(--notefold-text-xs);font-weight:500;color:var(--muted);padding:6px 10px 4px}
+.notefold-app .notefold-menu-title{font-size:var(--notefold-text-sm);font-weight:600;padding:8px 10px;gap:8px}
+.notefold-app .notefold-menu-list{border-top:1px solid var(--line)}
+.notefold-app .notefold-menu-rule{margin:4px 0}
+.notefold-app .notefold-pop .notefold-danger{color:var(--notefold-danger)}
+.notefold-app .notefold-pop .notefold-danger svg{color:currentColor}
+.notefold-app .notefold-pop .notefold-danger:hover{background:color-mix(in srgb,var(--notefold-danger) 9%,var(--paper))}
+/* One icon grid and action state for the editor toolbar. */
+.notefold-app .notefold-editor{font-family:var(--notefold-font);--notefold-editor-accent:var(--notefold-action)}
+.notefold-app .notefold-editor>.notefold-toolbar{align-items:center;min-height:52px;padding:8px 12px;gap:8px}
+.notefold-app .notefold-editor .notefold-quickbar{gap:4px;align-items:center}
+.notefold-app .notefold-editor .notefold-quick-inline{gap:2px;flex-wrap:nowrap}
+.notefold-app .notefold-editor .notefold-quick-structure{padding-inline-start:6px;margin-inline-start:2px;border-color:var(--line)}
+.notefold-app .notefold-editor :is(.notefold-quick-tool,.notefold-quick-paint-toggle){width:32px;height:32px;min-height:32px;min-width:32px;border:1px solid transparent;border-radius:var(--notefold-radius-control);color:var(--muted)}
+.notefold-app .notefold-editor :is(.notefold-quick-tool,.notefold-quick-paint-toggle):enabled:hover{background:var(--notefold-hover);border-color:transparent;color:var(--ink)}
+.notefold-app .notefold-editor :is(.notefold-quick-tool[aria-pressed=true],.notefold-quick-paint-toggle[aria-expanded=true]){background:var(--wash);color:var(--notefold-action);border-color:transparent}
+.notefold-app .notefold-editor :is(.notefold-quick-tool,.notefold-quick-paint-toggle,.notefold-quick-block):focus-visible{outline:2px solid var(--notefold-action);outline-offset:-2px}
+.notefold-app .notefold-editor .notefold-quick-block-label{height:32px;min-width:92px}
+.notefold-app .notefold-editor .notefold-quick-block{height:32px;min-height:32px;font-size:var(--notefold-text-sm);border-radius:var(--notefold-radius-control);padding-inline:8px 22px;color:var(--ink)}
+.notefold-app .notefold-editor .notefold-quick-block-label:hover{border-radius:var(--notefold-radius-control);background:var(--notefold-hover)}
+.notefold-app .notefold-editor .notefold-quick-block-text{font-size:var(--notefold-text-sm)}
+.notefold-app .notefold-editor .notefold-quick-block-icon{display:flex;align-items:center;color:var(--muted)}
+.notefold-app .notefold-editor .notefold-quick-caret{inset-inline-end:4px;display:flex;align-items:center;color:var(--muted)}
+.notefold-app .notefold-editor .notefold-quick-block-menu{width:216px;min-width:0;overflow:auto;overscroll-behavior:contain}
+.notefold-app .notefold-editor .notefold-quick-block-option:nth-child(5),.notefold-app .notefold-editor .notefold-quick-block-option:nth-child(8){border-top:1px solid var(--line);border-radius:0;margin-top:4px}
+.notefold-app .notefold-editor .notefold-quick-paint-panel{padding:12px;width:280px}
+.notefold-app .notefold-editor .notefold-paint-group{padding:0;border:0}
+.notefold-app .notefold-editor .notefold-paint-group+.notefold-paint-group{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.notefold-app .notefold-editor .notefold-paint-label{font-size:var(--notefold-text-xs);font-weight:500;color:var(--muted);margin:0 0 8px}
+.notefold-app .notefold-editor .notefold-paint-swatches{gap:4px}
+.notefold-app .notefold-editor .notefold-color-dot{width:32px;height:32px;min-width:32px;min-height:32px;border:1px solid var(--line);border-radius:var(--notefold-radius-control)}
+.notefold-app .notefold-editor .notefold-color-dot[aria-pressed=true]{outline:2px solid var(--notefold-action);outline-offset:0;background:var(--wash)}
+.notefold-app .notefold-editor .notefold-tag-suggestions{width:240px;max-height:240px;scroll-padding:6px}
+.notefold-app .notefold-editor .notefold-edit-menu{min-width:180px}
+.notefold-app .notefold-editor .notefold-edit-menu button>span{flex:1}
+.notefold-app .notefold-editor .notefold-sheet{max-width:840px;padding-top:12px}
+.notefold-app .notefold-editor .notefold-note-time{font-size:var(--notefold-text-xs);line-height:1.5;margin-bottom:12px}
+.notefold-app .notefold-editor .notefold-sheet .notefold-note-title{font-size:var(--notefold-text-title);line-height:1.3;font-weight:650;letter-spacing:-.015em;margin-bottom:20px}
+.notefold-app .notefold-editor .notefold-body{font-size:var(--notefold-text-body);line-height:1.65}
+.notefold-app .notefold-editor .notefold-check:checked::before{background:var(--notefold-action);border-color:var(--notefold-action)}
+.notefold-app .notefold-editor .notefold-check:checked::after{border-color:var(--notefold-on-action)}
+/* Dialogs, feedback and action hierarchy use the same foundations. */
+.notefold-app .notefold-dialog{width:min(380px,calc(100vw - 32px));padding:24px;border:1px solid var(--line);border-radius:var(--notefold-radius-dialog);background:var(--popover-surface);color:var(--ink);box-shadow:var(--notefold-shadow-dialog);font-family:var(--notefold-font)}
+.notefold-app .notefold-dialog::backdrop{background:rgb(0 0 0 / .24)}
+.notefold-app .notefold-dialog h3{font-size:18px;font-weight:600;line-height:1.4;margin-bottom:20px}
+.notefold-app .notefold-dialog label{font-size:var(--notefold-text-sm);font-weight:500}
+.notefold-app .notefold-dialog input{height:36px;border-radius:var(--notefold-radius-control);font-size:var(--notefold-text-ui);padding:8px 10px;background:var(--paper);border:1px solid var(--line)}
+.notefold-app .notefold-dialog-actions{margin-top:24px;gap:8px}
+.notefold-app .notefold-dialog-actions button{min-height:32px;min-width:64px;border-radius:var(--notefold-radius-control);font-size:var(--notefold-text-sm);font-weight:500}
+.notefold-app :is(.notefold-primary,.notefold-dialog .notefold-primary){background:var(--notefold-action);color:var(--notefold-on-action);border:1px solid transparent}
+.notefold-app :is(.notefold-primary,.notefold-dialog .notefold-primary):enabled:hover{background:color-mix(in srgb,var(--notefold-action) 88%,var(--ink));color:var(--notefold-on-action)}
+.notefold-app .notefold-dialog .notefold-destructive{background:var(--notefold-danger);border-color:transparent;color:var(--notefold-on-action)}
+.notefold-app .notefold-toast{border-radius:var(--notefold-radius-popup);box-shadow:var(--notefold-shadow-popup);font-size:var(--notefold-text-sm);padding:6px 8px 6px 12px}
+@container notefoldeditor (max-width:560px){.notefold-app .notefold-editor .notefold-header-before{max-width:80px;flex-basis:14%}.notefold-app .notefold-editor>.notefold-toolbar{gap:4px;padding-inline:8px}.notefold-app .notefold-editor .notefold-quickbar{gap:2px}.notefold-app .notefold-editor .notefold-quick-block-label{min-width:84px}}
+@container notefoldeditor (max-width:400px){.notefold-app .notefold-editor .notefold-header-before{width:32px;flex:0 0 32px}.notefold-app .notefold-editor .notefold-header-before .notefold-crumb{display:none}.notefold-app .notefold-editor .notefold-quickbar{flex:1 1 0}.notefold-app .notefold-editor .notefold-quick-block-label{min-width:70px}.notefold-app .notefold-editor .notefold-quick-block-text{max-width:60px}}
+@media(any-pointer:coarse){.notefold-app{--notefold-control-height:44px;--notefold-menu-height:44px}.notefold-app .notefold-editor :is(.notefold-quick-tool,.notefold-quick-paint-toggle,.notefold-quick-block,.notefold-quick-block-label,.notefold-color-dot){min-width:44px;min-height:44px;height:44px}.notefold-app .notefold-editor .notefold-check{width:44px;height:44px}.notefold-app .notefold-editor .notefold-body ul[data-checklist=true]>li{min-height:44px;padding-inline-start:44px}}
+@media(prefers-reduced-motion:reduce){.notefold-app{--notefold-duration:0ms}}
+@media(forced-colors:active){.notefold-app [aria-selected=true],.notefold-app [aria-checked=true]{outline:1px solid Highlight}.notefold-app .notefold-option-check{forced-color-adjust:auto}}
+
+.notefold-app .notefold-theme-menu .notefold-theme-swatch{flex:0 0 10px;min-width:10px;max-width:10px}
+
+/* Library interactions share opaque surface tokens across all three panes. */
+.notefold-app .notefold-folder:hover,.notefold-app .notefold-note-line:hover .notefold-row,.notefold-app .notefold-branch:hover{background:var(--notefold-hover)}
+.notefold-app .notefold-branch .notefold-folder:hover{background:transparent}
+.notefold-app .notefold-folder[aria-current],.notefold-app .notefold-row[aria-current=true],.notefold-app .notefold-branch:has(.notefold-folder[aria-current]){background:var(--neutral);color:var(--ink)}
+.notefold-app[data-window-focused=false][data-active-pane=folders] .notefold-folder[aria-current],.notefold-app[data-window-focused=false][data-active-pane=folders] .notefold-branch:has(.notefold-folder[aria-current]){background:var(--neutral);color:var(--ink)}
+.notefold-app[data-window-focused=true][data-active-pane=folders] .notefold-folder[aria-current],.notefold-app[data-window-focused=true][data-active-pane=folders] .notefold-branch:has(.notefold-folder[aria-current]),.notefold-app[data-window-focused=true][data-active-pane=list] .notefold-row[aria-current=true]{background:var(--wash);color:var(--ink)}
+.notefold-app .notefold-branch .notefold-folder[aria-current],.notefold-app[data-active-pane=folders] .notefold-branch .notefold-folder[aria-current]{background:transparent}
+.notefold-app :is(.notefold-branch .notefold-dots,.notefold-branch .notefold-disclose,.notefold-note-line .notefold-note-more):hover{background:var(--notefold-pressed);color:var(--ink)}
+body[data-ds-dark-theme] .notefold-app{--notefold-hover:color-mix(in srgb,var(--ink) 9%,var(--paper));--notefold-pressed:color-mix(in srgb,var(--ink) 14%,var(--paper));--wash:color-mix(in srgb,var(--notefold-action) 18%,var(--paper))}
+body[data-ds-dark-theme] .notefold-app [data-swatch=classic]{background:#ffd60a}body[data-ds-dark-theme] .notefold-app [data-swatch=blueprint]{background:#94baf8}body[data-ds-dark-theme] .notefold-app [data-swatch=clay]{background:#efa38e}body[data-ds-dark-theme] .notefold-app [data-swatch=fern]{background:#83c8a6}body[data-ds-dark-theme] .notefold-app [data-swatch=iris]{background:#bda5ee}
+
+/* Resize affordances are intentionally quiet, separate from primary actions. */
+.notefold-app{--notefold-resize-hover:color-mix(in srgb,var(--notefold-action) 16%,transparent);--notefold-resize-active:color-mix(in srgb,var(--notefold-action) 24%,transparent)}
+.notefold-app .notefold-pane-resize::after{width:1px;transition:background-color var(--notefold-duration)}
+.notefold-app .notefold-pane-resize:hover::after{background:var(--notefold-resize-hover)}
+.notefold-app[data-resizing=true] .notefold-pane-resize::after{background:var(--notefold-resize-active)}
+.notefold-app .notefold-pane-resize:focus-visible{outline:none}
+.notefold-app .notefold-pane-resize:focus-visible::after{background:var(--notefold-resize-active)}
+.notefold-app .notefold-pane-resize:focus-visible::before{content:'';position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:6px;height:32px;border-radius:3px;background:var(--paper);outline:2px solid var(--notefold-action);outline-offset:-2px}
+/* Long translations wrap in menus and dialogs instead of hiding the action. */
+.notefold-app .notefold-theme-control>button>span:not(.notefold-theme-swatch){overflow-wrap:anywhere;white-space:normal}
+.notefold-app .notefold-foot>button{display:flex;align-items:center;gap:6px;text-align:start;max-width:100%;white-space:normal}
+.notefold-app .notefold-pop button>span{white-space:normal;overflow-wrap:anywhere}
+.notefold-app .notefold-pop .notefold-menu-title :is(span,b){white-space:normal;overflow-wrap:anywhere}
+.notefold-app .notefold-editor .notefold-quick-block-option{height:auto}
+.notefold-app .notefold-editor .notefold-quick-block-option>span{white-space:normal;overflow-wrap:anywhere}
+.notefold-app .notefold-dialog-actions button{height:auto;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+@media(forced-colors:active){.notefold-app .notefold-pane-resize:is(:hover,:focus-visible)::after,.notefold-app[data-resizing=true] .notefold-pane-resize::after{background:Highlight}}
+
+/* Library action menus keep one comfortable width across folders and tags. */
+.notefold-app{--notefold-action-menu-width:200px}
+.notefold-app .notefold-pop{width:var(--notefold-action-menu-width);min-width:0}
+.notefold-app .notefold-pop :is(.notefold-menu-title,button){max-width:none}
+
+/* Host chrome integration is scoped to this mounted test panel. */
+[data-sidebar-collapsed]:has(.notefold-app[data-notefold-plugin=production]) [data-shell-leading] button:not([data-sidebar-opener]){display:none}
+[data-sidebar-collapsed] .notefold-app .notefold-brand>strong,[data-sidebar-collapsed] .notefold-app .notefold-brand .notefold-exit{visibility:hidden;pointer-events:none}
+[data-sidebar-collapsed] .notefold-app .notefold-brand .notefold-folders-toggle{visibility:hidden;pointer-events:none}
+@container notefoldotes (max-width:900px){
+ [data-sidebar-collapsed] .notefold-app:not([data-pane=folders]) .notefold-list-head .notefold-title-block{visibility:hidden;pointer-events:none}
+ [data-sidebar-collapsed] .notefold-app .notefold-list-head .notefold-folders-toggle{display:none}
+ [data-sidebar-collapsed] .notefold-app .notefold-list-head .notefold-heading{padding-inline-start:136px}
+}
+@container notefoldotes (max-width:580px){
+ [data-sidebar-collapsed] .notefold-app[data-pane=editor] .notefold-editor>.notefold-toolbar{padding-top:40px;height:84px}
+}
+/* One icon column and one trailing count edge for folders and tags. */
+.notefold-app .notefold-folders{padding-inline-end:0}
+.notefold-app .notefold-folders-body{padding-inline:8px}
+.notefold-app .notefold-folder{padding-inline:24px 10px;gap:8px}
+.notefold-app .notefold-folder>svg,.notefold-app .notefold-folder>b{width:18px;min-width:18px;height:18px;padding:0;flex:0 0 18px;text-align:center;line-height:18px}
+.notefold-app .notefold-folder>span{flex:1;min-width:0}
+.notefold-app .notefold-folder small{min-width:34px;flex:none;text-align:end;padding:0;margin-inline-start:auto}
+.notefold-app .notefold-branch{padding-inline:24px 10px}
+.notefold-app .notefold-branch::before{flex:0 999 calc(var(--depth,0)*16px)}
+.notefold-app .notefold-branch .notefold-folder{padding:0;gap:8px}
+.notefold-app .notefold-branch .notefold-folder>svg{display:block;width:18px;flex:0 0 18px;padding:0}
+.notefold-app .notefold-branch .notefold-disclose{position:absolute;inset-inline-start:calc(4px + var(--depth,0)*16px);top:0;bottom:0;min-width:16px;width:16px;min-height:34px}
+.notefold-app .notefold-branch .notefold-branch-count{text-align:end;padding:0}
+.notefold-app .notefold-branch .notefold-dots{inset-inline-end:10px}
+/* The bar is centered independently of the lengths of the side labels. */
+.notefold-app .notefold-editor>.notefold-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px;height:52px;min-height:52px}
+.notefold-app .notefold-editor .notefold-header-before{grid-column:1;grid-row:1;justify-self:start;width:128px;max-width:128px;min-width:0;margin:0}
+.notefold-app .notefold-editor .notefold-header-after{grid-column:3;grid-row:1;justify-self:end;gap:4px;width:auto;max-width:none;margin:0}
+.notefold-app .notefold-editor>.notefold-toolbar .notefold-quickbar{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;gap:4px;flex:none;flex-wrap:nowrap;width:max-content;min-width:0;max-width:none}
+.notefold-app .notefold-editor .notefold-quick-block-label{width:112px;min-width:112px;max-width:112px;height:32px}
+.notefold-app .notefold-editor .notefold-quick-block-text{max-width:68px}
+.notefold-app .notefold-editor .notefold-quick-tool{flex:none}
+.notefold-app .notefold-editor .notefold-quick-overflow{position:relative;display:flex;flex:none}
+.notefold-app .notefold-editor .notefold-overflow-panel{position:absolute;z-index:30;display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:max-content;max-width:280px;padding:6px;background:var(--popover-surface);border:1px solid var(--line);border-radius:var(--notefold-radius-popup);box-shadow:var(--notefold-shadow-popup)}
+.notefold-app .notefold-editor .notefold-overflow-panel .notefold-quick-paint-panel{z-index:35}
+.notefold-app .notefold-status{position:relative;width:32px;min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--notefold-radius-control);color:var(--muted)}
+.notefold-app .notefold-status[data-state=error]>svg{color:var(--notefold-danger)}
+.notefold-app .notefold-status>svg{display:block!important}
+.notefold-app .notefold-editor .notefold-status .notefold-save-hint{display:block;position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:45;width:max-content;max-width:220px;white-space:normal;font-size:12px;line-height:1.5;padding:6px 10px;background:var(--popover-surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--notefold-shadow-popup);color:var(--ink);opacity:0;visibility:hidden;pointer-events:none}
+.notefold-app .notefold-status:is(:hover,:focus-visible) .notefold-save-hint{opacity:1;visibility:visible}
+@container notefoldeditor (max-width:760px){.notefold-app .notefold-editor .notefold-header-before{width:32px;max-width:32px}.notefold-app .notefold-editor .notefold-header-before .notefold-crumb{display:none}}
+@media(any-pointer:coarse){.notefold-app .notefold-editor .notefold-quick-block-label{height:44px}.notefold-app .notefold-branch .notefold-disclose{min-height:44px}}
+
+@container notefoldotes (max-width:900px){
+ [data-sidebar-collapsed] .notefold-app .notefold-list-head .notefold-compose-label{display:none}
+ [data-sidebar-collapsed] .notefold-app .notefold-list-head .notefold-compose{width:32px;min-width:32px;padding:6px}
+}
+
+/* test.28: consistent icon feedback and quieter navigation. */
+.notefold-app .notefold-compose{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:6px;border-radius:var(--notefold-radius-control)}
+.notefold-app .notefold-editor .notefold-quick-block-menu .notefold-quick-block-option{border-radius:var(--notefold-radius-control)}
+.notefold-app .notefold-branch .notefold-dots{justify-items:end;background:transparent!important;color:var(--muted)}
+.notefold-app .notefold-branch .notefold-dots:is(:hover,:focus-visible,[aria-expanded=true]){background:transparent!important;color:var(--ink)}
+.notefold-app .notefold-folder{padding-inline-start:20px;gap:6px}
+.notefold-app .notefold-branch{padding-inline-start:20px}
+.notefold-app .notefold-branch .notefold-folder{padding-inline-start:0;gap:6px}
+.notefold-app .notefold-branch .notefold-disclose{inset-inline-start:calc(1px + var(--depth,0)*16px)}
+.notefold-app .notefold-tags .notefold-folder{gap:4px}
+.notefold-app .notefold-icon-tooltip{position:fixed;z-index:1000;display:block;width:max-content;max-width:min(260px,calc(100vw - 24px));padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--popover-surface);color:var(--ink);font:400 12px/1.5 var(--notefold-font);box-shadow:var(--notefold-shadow-popup);white-space:normal;pointer-events:none;overflow-wrap:anywhere}
+/* Yellow is a fill/icon accent; inline tag text needs a darker ink on white. */
+.notefold-app[data-theme-preset=classic]{--mark:#896600}
+body[data-ds-dark-theme] .notefold-app[data-theme-preset=classic]{--mark:var(--notefold-action)}
+
+.notefold-app .notefold-status[data-state=saved]>svg{color:var(--notefold-action)}
+
+/* Classic selection matches the opaque gold in the supplied Notes reference. */
+.notefold-app[data-theme-preset=classic]{--notefold-selection:#ffe58a;--notefold-selection-ink:#3b2d00;--notefold-selection-muted:#5f4a0b}
+body[data-ds-dark-theme] .notefold-app[data-theme-preset=classic]{--notefold-selection:#9d832b;--notefold-selection-ink:#fff8e8;--notefold-selection-muted:#f0dfaa}
+.notefold-app[data-theme-preset=classic][data-window-focused=true]:not([data-active-pane=folders]) .notefold-row[aria-current=true],
+.notefold-app[data-theme-preset=classic][data-window-focused=true][data-active-pane=folders] .notefold-folder[aria-current],
+.notefold-app[data-theme-preset=classic][data-window-focused=true][data-active-pane=folders] .notefold-branch:has(.notefold-folder[aria-current]){background:var(--notefold-selection);color:var(--notefold-selection-ink)}
+.notefold-app[data-theme-preset=classic][data-window-focused=true]:not([data-active-pane=folders]) .notefold-row[aria-current=true] :is(time,.notefold-preview,.notefold-row-path),
+.notefold-app[data-theme-preset=classic][data-window-focused=true][data-active-pane=folders] :is(.notefold-folder[aria-current] small,.notefold-branch:has(.notefold-folder[aria-current]) .notefold-branch-count){color:var(--notefold-selection-muted)}
+.notefold-app[data-theme-preset=classic][data-window-focused=true][data-active-pane=folders] .notefold-branch .notefold-folder[aria-current]{background:transparent}
+
+/* Disclosure for the pinned group; hidden rows must stay hidden under host styles. */
+.notefold-app .notefold-group>[hidden]{display:none!important}
+.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;min-width:24px;height:24px;min-height:24px;padding:3px;border:0;border-radius:var(--notefold-radius-control);background:transparent;color:var(--muted)}
+.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle:hover{background:var(--notefold-hover);color:var(--ink)}
+@media(any-pointer:coarse){.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle{width:44px;min-width:44px;height:44px}}
+
+/* Short, reversible disclosure motion; no measured-height jump or delayed timer. */
+.notefold-app .notefold-disclosure-content{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 260ms cubic-bezier(.2,0,0,1),opacity 260ms ease,visibility 0s}
+.notefold-app .notefold-disclosure-inner{min-height:0;overflow:hidden}
+.notefold-app .notefold-disclosure-content[data-collapsed=true]{grid-template-rows:0fr;opacity:0;visibility:hidden;pointer-events:none;transition:grid-template-rows 260ms cubic-bezier(.2,0,0,1),opacity 260ms ease,visibility 0s 260ms}
+@media(prefers-reduced-motion:reduce){.notefold-app .notefold-disclosure-content,.notefold-app .notefold-disclosure-content[data-collapsed=true]{transition:none}}
+
+.notefold-app .notefold-tags h3{display:flex;align-items:center;gap:8px;padding-inline:5px 10px}
+
+/* Quiet trailing actions: a shared 12px inset, no separate hover tile. */
+.notefold-app .notefold-brand,.notefold-app .notefold-list-head .notefold-heading{padding-inline:12px}
+.notefold-app .notefold-tags h3{padding-inline:4px}
+.notefold-app .notefold-group h3{margin-inline:4px}
+.notefold-app .notefold-brand .notefold-exit,.notefold-app .notefold-list-head .notefold-compose,.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle{background:transparent!important;justify-content:flex-end;padding-inline:0!important;opacity:.76;transition:opacity 120ms ease}
+.notefold-app .notefold-brand .notefold-exit:enabled:hover,.notefold-app .notefold-list-head .notefold-compose:enabled:hover,.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle:enabled:hover{background:transparent!important;opacity:1}
+.notefold-app .notefold-brand .notefold-exit,.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.notefold-app .notefold-brand .notefold-exit,.notefold-app .notefold-list-head .notefold-compose,.notefold-app :is(.notefold-group,.notefold-tags) h3 .notefold-disclosure-toggle{transition:none}}
+
+.notefold-app .notefold-list{padding-inline-end:0}
+
+/* Menus keep their parent visible while a hover/keyboard child opens beside it. */
+.notefold-app .notefold-menu-stack{position:absolute;z-index:50;width:var(--notefold-action-menu-width);max-width:calc(100% - 8px);overflow:visible}
+.notefold-app .notefold-menu-root{position:relative;max-width:100%;max-height:inherit}
+.notefold-app .notefold-submenu{position:fixed;z-index:51;animation:notefold-submenu-enter 120ms ease-out}
+.notefold-app .notefold-pop button:is(:enabled:hover,:focus-visible,[aria-expanded=true]){background:var(--wash);color:var(--ink)}
+.notefold-app .notefold-pop button[aria-checked=true]{background:var(--wash);color:var(--ink)}
+.notefold-app .notefold-pop button[aria-checked=true]>svg:last-child{color:var(--notefold-action)}
+.notefold-app .notefold-pop .notefold-danger:hover{background:color-mix(in srgb,var(--notefold-danger) 9%,var(--paper));color:var(--notefold-danger)}
+@keyframes notefold-submenu-enter{from{opacity:0;transform:translateX(-3px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.notefold-app .notefold-submenu{animation:none}}
+
+.notefold-app .notefold-submenu button[role=menuitemradio]{position:relative;padding-inline-start:32px}
+.notefold-app .notefold-submenu .notefold-menu-check{position:absolute;inset-inline-start:10px}
+
+.notefold-app .notefold-pop button:is(:enabled:hover,:focus-visible,[aria-expanded=true],[aria-checked=true]){background:var(--notefold-selection,var(--wash));color:var(--notefold-selection-ink,var(--ink))}
+.notefold-app .notefold-pop .notefold-menu-check{color:currentColor!important}
+.notefold-app .notefold-pop .notefold-danger:hover{background:color-mix(in srgb,var(--notefold-danger) 9%,var(--paper));color:var(--notefold-danger)}
+
+/* A single quiet surface for dark overlays, including nested menus and hints. */
+body[data-ds-dark-theme] .notefold-app{--notefold-shadow-popup:var(--notefold-overlay-shadow);--notefold-shadow-dialog:0 20px 60px rgb(0 0 0 / .55)}
+body[data-ds-dark-theme] .notefold-app :is(.notefold-pop,.notefold-theme-menu,.notefold-dialog,.notefold-overflow-panel,.notefold-quick-block-menu,.notefold-quick-paint-panel,.notefold-edit-menu,.notefold-tag-suggestions,.notefold-icon-tooltip,.notefold-save-hint,.notefold-toast){--ink:var(--notefold-overlay-ink);--muted:var(--notefold-overlay-muted);--line:var(--notefold-overlay-border);--notefold-hover:var(--notefold-overlay-hover);background:var(--notefold-overlay-surface);color:var(--notefold-overlay-ink);border-color:var(--notefold-overlay-border)}
+body[data-ds-dark-theme] .notefold-app .notefold-dialog input{background:var(--notefold-overlay-field);border-color:var(--notefold-overlay-border)}
+body[data-ds-dark-theme] .notefold-app .notefold-dialog::backdrop{background:rgb(0 0 0 / .48)}
+.notefold-app .notefold-toast{background:var(--popover-surface)}
