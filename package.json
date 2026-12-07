@@ -20,14 +20,14 @@
     "README.md",
     "CHANGELOG.md",
     "DESIGN_SYSTEM.txt",
-    "AGENTS.md"
+    "AGENTS.md",
+    "assets"
   ],
   "scripts": {
     "build": "node build.mjs"
   },
   "dependencies": {
-    "zod": "^4.0.0",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "zod": "^4.0.0"
   },
   "dsh": {
     "bundle": {
@@ -43,5 +43,19 @@
         "@deepseek-ai/dsh-message-quotes"
       ]
     }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyStartCoding/Notefold.git"
+  },
+  "homepage": "https://github.com/TonyStartCoding/Notefold#readme",
+  "bugs": {
+    "url": "https://github.com/TonyStartCoding/Notefold/issues"
   }
 }
